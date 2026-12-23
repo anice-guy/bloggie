@@ -38,7 +38,7 @@ $router->post('/auth/signup', function() {
         $stmt->execute([$username, password_hash($password, PASSWORD_DEFAULT)]);
     } catch(PDOException $e) {
         if ($e->getCode() != '23000') throw $e;
-        http_response_code(300);
+        http_response_code(409);
         exit('That username is taken');
     }
 

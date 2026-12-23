@@ -8,7 +8,7 @@ function current_user(): ?array {
     if (!isset($_SESSION['user_id'])) return null;
 
     // return id and username
-    $stmt = db()->prepare('SELECT * FROM users WHERE id = ?');
+    $stmt = db()->prepare('SELECT id, username, nickname, about FROM users WHERE id = ?');
     $stmt->execute([$_SESSION['user_id']]);
     return $stmt->fetch() ?: null;
 }

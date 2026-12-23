@@ -23,7 +23,7 @@ $router->get('/', function() {
 });
 
 $router->get("/{username}/profile", function(string $username) {
-    echo $username . '\'s profile should go here';
+    echo htmlspecialchars($username . '\'s profile should go here');
 });
 
 $router->dispatch($_SERVER['REQUEST_METHOD'], $_SERVER['REQUEST_URI']);

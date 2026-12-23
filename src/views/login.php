@@ -15,5 +15,13 @@
         <nav>
             <a href="/home"><h1>bloggie</h1></a>
         </nav>
+
+        <main class="login">
+            <form class="login-form" method="post" action="/auth/login">
+                <input type="text" name="username" id="username" autocomplete="username" minlength="3" maxlength="20" spellcheck="false" placeholder="Username" required></textarea>
+                <input type="password" name="password" id="password" autocomplete="current-password" minlength="8" maxlength="72" spellcheck="false" placeholder="Password" required></textarea>
+                <button>login</button>
+            </form>
+        </main>
     </body>
 </html>

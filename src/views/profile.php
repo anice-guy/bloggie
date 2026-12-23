@@ -11,5 +11,8 @@
         <nav>
             <a href="/home"><h1>bloggie</h1></a>
         </nav>
+
+        <p><?php echo htmlspecialchars(json_encode($user ?? [])); ?></p>
+
     </body>
 </html>

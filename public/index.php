@@ -10,8 +10,9 @@ $router->get('/', function() {
 });
 
 $router->get('/home', function() {
-    $stmt = db()->query('SELECT * FROM posts ORDER BY id DESC');
-    $posts = $stmt->fetch();
+    $stmt = db()->query('SELECT posts.*, users.username AS author, COALESCE(users.nickname, users.username) AS display_name FROM posts JOIN users ON users.id = posts.user_id ORDER BY posts.id DESC');
+    $posts = $stmt->fetchAll();
+
     require __DIR__ . "/../src/views/home.php";
 });
 
@@ -84,12 +85,11 @@ $router->post('/posts', function() {
     header('Location: /', true, 303);
 });
 
-$router->get("/{username}/profile", function(string $username) {
+$router->get("/profile/{username}", function(string $username) {
     $stmt = db()->prepare('SELECT username, nickname, about FROM users WHERE username = ?');
     $stmt->execute([$username]);
-    $user = $stmt->fetch();
-    error_log('fetching data for ' . $username);
-    error_log($user ?? '...this user doesnt exist');
+    $user = $stmt->fetchAll();
+    $stmt = null; //just in case idk
     require __DIR__ . "/../src/views/profile.php";
 });
 

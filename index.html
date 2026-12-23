@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+    	<meta charset="UTF-8">
+    	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    	<link rel="stylesheet" href="./app.css">
+    	<title>bloggie</title>
+    </head>
+
+    <body>
+        <nav>
+            <h1>bloggie</h1>
+        </nav>
+
+        <main class="feed">
+            <form class="compose" method="post" action="/api/feed/compose">
+                <label for="content">new post</label>
+                <textarea id="content" name="content" maxlength="280" placeholder="what's in your mind?" required></textarea>
+                <button>Post</button>
+            </form>
+
+            <article class="post">
+                <header class="post-meta">
+                    <h2 class="post-author">@meow</h2>
+                    <time datetime="2026-12-22T22:30">2h ago</time>
+                </header>
+                <p class="post-content">wowza</p>
+            </article>
+
+            <article class="post">
+                <header class="post-meta">
+                    <h2 class="post-author">@awesome</h2>
+                    <time datetime="2026-12-22T22:30">2h ago</time>
+                </header>
+                <p class="post-content">hooooly</p>
+            </article>
+
+            <article class="post">
+                <header class="post-meta">
+                    <h2 class="post-author">@long</h2>
+                    <time datetime="2026-12-22T22:30">2h ago</time>
+                </header>
+                <p class="post-content">this is a very long long post with lots of characters to see if it doesnt go offscreen it should wrap and stuff yeahhhh</p>
+            </article>
+
+            <article class="post">
+                <header class="post-meta">
+                    <h2 class="post-author">@cry.baby</h2>
+                    <time datetime="2026-12-22T22:30">2h ago</time>
+                </header>
+                <p class="post-content">aaaaaaahhhhhhhhhhhhhhhhh!! im so scared!!!!! i saw somehting!!!!!!!!!! so scary!!!!!!!! help meeeeeeeeeeeeeeeeeeeeeeeeeeee!!!!!!<br>#scarytwt</p>
+            </article>
+        </main>
+    </body>
+</html>

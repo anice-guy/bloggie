@@ -19,15 +19,19 @@
                 <button>Post</button>
             </form>
 
-            <?php foreach ($posts ?? [] as $post): ?>
-                <article class="post">
-                    <header class="post-meta">
-                        <h2 class="post-author"><a href="/<?= rawurlencode($post["author"]); ?>/profile">@<?= htmlspecialchars($post["author"]); ?></a></h2>
-                        <time datetime="<?= $post["created_at"] ?>"><?= $post["created_at"] ?></time>
-                    </header>
-                    <p class="post-content"><?= htmlspecialchars($post["content"]); ?></p>
-                </article>
-            <?php endforeach; ?>
+            <?php if (empty($posts)): ?>
+                <p>No one has said anything yet! Why not be the first?</p>
+            <?php else: ?>
+                <?php foreach ($posts as $post): ?>
+                    <article class="post">
+                        <header class="post-meta">
+                            <h2 class="post-author"><a href="/<?= rawurlencode($post["author"]); ?>/profile">@<?= htmlspecialchars($post["author"]); ?></a></h2>
+                            <time datetime="<?= $post["created_at"] ?>"><?= $post["created_at"] ?></time>
+                        </header>
+                        <p class="post-content"><?= htmlspecialchars($post["content"]); ?></p>
+                    </article>
+                <?php endforeach; ?>
+            <?php endif ?>
         </main>
     </body>
 </html>

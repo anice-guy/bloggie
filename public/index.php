@@ -10,7 +10,8 @@ $router->get('/', function() {
 });
 
 $router->get('/home', function() {
-    $posts = db()->query('SELECT * FROM posts ORDER BY id DESC');
+    $stmt = db()->query('SELECT * FROM posts ORDER BY id DESC');
+    $posts = $stmt->fetch();
     require __DIR__ . "/../src/views/home.php";
 });
 

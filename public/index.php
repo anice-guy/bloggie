@@ -13,6 +13,8 @@ $router->get('/', function() {
 $router->get('/home', function() {
     $stmt = db()->query('SELECT posts.*, users.username AS author, COALESCE(users.nickname, users.username) AS display_name FROM posts JOIN users ON users.id = posts.user_id ORDER BY posts.id DESC');
     $posts = $stmt->fetchAll();
+    $user = current_user();
+    $stmt = null;
 
     require __DIR__ . "/../src/views/home.php";
 });
@@ -54,6 +56,7 @@ $router->post('/posts', function() {
     $stmt = db()->prepare('INSERT INTO posts (user_id, content, created_at) VALUES (?, ?, ?)');
     $stmt->execute([$user['id'], $content, gmdate('Y-m-d\TH:i:s\Z')]);
     header('Location: /', true, 303);
+    exit();
 });
 
 // authentication
@@ -78,6 +81,7 @@ $router->post('/auth/signup', function() {
 
     log_in((int) db()->lastInsertId());
     header('Location: /', true, 303);
+    exit();
 });
 
 $router->post('/auth/login', function() {
@@ -92,12 +96,14 @@ $router->post('/auth/login', function() {
 
     log_in($user['id']);
     header('Location: /', true, 303);
+    exit();
 });
 
 $router->post('/auth/logout', function() {
     $_SESSION = [];
     session_destroy();
     header('Location: /', true, 303);
+    exit();
 });
 
 $router->dispatch($_SERVER['REQUEST_METHOD'], $_SERVER['REQUEST_URI']);

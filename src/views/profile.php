@@ -3,7 +3,7 @@ $title = "profile";
 require __DIR__ . "/../../src/partials/header.php";
 ?>
 
-<main>
+<main class="feed">
     <div class="profile">
         <?php if (!$profile['nickname']): ?>
             <h1 class="profile-nick"><?= htmlspecialchars($profile['nickname'])?></h1>
@@ -19,9 +19,8 @@ require __DIR__ . "/../../src/partials/header.php";
         <?php endif ?>
     </div>
 
-    <div class="feed">
     <h2>Posts</h2>
-        <?php
+    <?php
         if (empty($posts)) {
             echo "<p>this user doesnt have any posts yet..</p>";
         } else {
@@ -29,8 +28,7 @@ require __DIR__ . "/../../src/partials/header.php";
                 require __DIR__ . "/../../src/partials/post.php";
             }
         }
-        ?>
-    </div>
+    ?>
 </main>
 
 <?php require __DIR__ . "/../../src/partials/footer.php"; ?>

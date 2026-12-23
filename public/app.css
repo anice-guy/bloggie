@@ -21,13 +21,9 @@ a {
 }
 
 .profile {
-    display: flex;
-    flex-direction: column;
-    gap: 0px;
-    margin-inline: auto;
-    padding: 20px;
-    max-width: 800px;
     border: 1px solid #1f1f1f;
+    margin-bottom: 10px;
+    padding: 16px;
 }
 
 .guest-card {

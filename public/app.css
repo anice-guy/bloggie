@@ -9,6 +9,11 @@ nav {
     padding-left: 25px;
 }
 
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
 .feed {
     display: flex;
     flex-direction: column;
@@ -42,11 +47,6 @@ nav {
 .post-author {
     margin: 0;
     font-size: 1rem;
-}
-
-.post-author a {
-    color: inherit;
-    text-decoration: none;
 }
 
 .post-content {

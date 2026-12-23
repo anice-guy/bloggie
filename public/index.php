@@ -4,6 +4,20 @@ require __DIR__ . "/../src/router.php";
 
 $router = new Router();
 
+$router->get('/', function() {
+    http_response_code(301);
+    header('Location: /home');
+});
+
+$router->get('/home', function() {
+    $posts = db()->query('SELECT * FROM posts ORDER BY id DESC');
+    require __DIR__ . "/../src/views/home.php";
+});
+
+$router->get('/signup', function() {
+    require __DIR__ . "/../src/views/signup.php";
+});
+
 $router->post('/posts', function() {
     $content = trim($_POST['content'] ?? '');
 
@@ -15,11 +29,6 @@ $router->post('/posts', function() {
     $stmt = db()->prepare('INSERT INTO posts (author, content, created_at) VALUES (?, ?, ?)');
     $stmt->execute(['guest', $content, gmdate('Y-m-d\TH:i:s\Z')]);
     header('Location: /', true, 303);
-});
-
-$router->get('/', function() {
-    $posts = db()->query('SELECT * FROM posts ORDER BY id DESC');
-    require __DIR__ . "/../src/views/home.php";
 });
 
 $router->get("/{username}/profile", function(string $username) {

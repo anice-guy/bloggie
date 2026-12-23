@@ -5,6 +5,7 @@ require __DIR__ . "/../src/router.php";
 
 $router = new Router();
 
+// views
 $router->get('/', function() {
     header('Location: /home', true, 302);
 });
@@ -22,6 +23,36 @@ $router->get('/auth/signup', function() {
 
 $router->get('/auth/login', function() {
     require __DIR__ . "/../src/views/login.php";
+});
+
+$router->get("/profile/{username}", function(string $username) {
+    $stmt = db()->prepare('SELECT username, nickname, about FROM users WHERE username = ?');
+    $stmt->execute([$username]);
+    $user = $stmt->fetch();
+    $stmt = null; //just in case idk
+    require __DIR__ . "/../src/views/profile.php";
+});
+
+// api stuff
+
+$router->post('/posts', function() {
+    $content = trim($_POST['content'] ?? '');
+    $user = current_user();
+
+    if (!$user) {
+        // unauthenticated!
+        header('Location: /auth/login', true, 303);
+        exit("Not authenticated");
+    }
+
+    if ($content === '' || mb_strlen($content) > 280) {
+        http_response_code(422);
+        exit('Posts must be 1 to 280 characters.');
+    }
+
+    $stmt = db()->prepare('INSERT INTO posts (user_id, content, created_at) VALUES (?, ?, ?)');
+    $stmt->execute([$user['id'], $content, gmdate('Y-m-d\TH:i:s\Z')]);
+    header('Location: /', true, 303);
 });
 
 $router->post('/auth/signup', function() {
@@ -64,34 +95,6 @@ $router->post('/auth/logout', function() {
     $_SESSION = [];
     session_destroy();
     header('Location: /', true, 303);
-});
-
-$router->post('/posts', function() {
-    $content = trim($_POST['content'] ?? '');
-    $user = current_user();
-
-    if (!$user) {
-        // unauthenticated!
-        header('Location: /auth/login', true, 303);
-        exit("Not authenticated");
-    }
-
-    if ($content === '' || mb_strlen($content) > 280) {
-        http_response_code(422);
-        exit('Posts must be 1 to 280 characters.');
-    }
-
-    $stmt = db()->prepare('INSERT INTO posts (user_id, content, created_at) VALUES (?, ?, ?)');
-    $stmt->execute([$user['id'], $content, gmdate('Y-m-d\TH:i:s\Z')]);
-    header('Location: /', true, 303);
-});
-
-$router->get("/profile/{username}", function(string $username) {
-    $stmt = db()->prepare('SELECT username, nickname, about FROM users WHERE username = ?');
-    $stmt->execute([$username]);
-    $user = $stmt->fetch();
-    $stmt = null; //just in case idk
-    require __DIR__ . "/../src/views/profile.php";
 });
 
 $router->dispatch($_SERVER['REQUEST_METHOD'], $_SERVER['REQUEST_URI']);

@@ -6,7 +6,7 @@ require __DIR__ . "/../src/router.php";
 $router = new Router();
 
 $router->get('/', function() {
-    header('Location: /home', true, 301);
+    header('Location: /home', true, 302);
 });
 
 $router->get('/home', function() {

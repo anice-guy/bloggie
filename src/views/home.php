@@ -19,7 +19,7 @@
                 <button>Post</button>
             </form>
 
-            <?php foreach ($posts as $post): ?>
+            <?php foreach ($posts ?? [] as $post): ?>
                 <article class="post">
                     <header class="post-meta">
                         <h2 class="post-author"><a href="/<?= rawurlencode($post["author"]); ?>/profile">@<?= htmlspecialchars($post["author"]); ?></a></h2>

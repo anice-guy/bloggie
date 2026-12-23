@@ -34,6 +34,7 @@ $router->get("/profile/{username}", function(string $username) {
 });
 
 // api stuff
+// posts
 
 $router->post('/posts', function() {
     $content = trim($_POST['content'] ?? '');
@@ -54,6 +55,8 @@ $router->post('/posts', function() {
     $stmt->execute([$user['id'], $content, gmdate('Y-m-d\TH:i:s\Z')]);
     header('Location: /', true, 303);
 });
+
+// authentication
 
 $router->post('/auth/signup', function() {
     $username = $_POST['username'] ?? '';

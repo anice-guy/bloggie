@@ -1,12 +1,12 @@
 <?php
 require __DIR__ . "/../src/db.php";
+require __DIR__ . "/../src/auth.php";
 require __DIR__ . "/../src/router.php";
 
 $router = new Router();
 
 $router->get('/', function() {
-    http_response_code(301);
-    header('Location: /home');
+    header('Location: /home', true, 301);
 });
 
 $router->get('/home', function() {
@@ -18,21 +18,68 @@ $router->get('/signup', function() {
     require __DIR__ . "/../src/views/signup.php";
 });
 
+$router->post('/signup', function() {
+    $username = $_POST['username'] ?? '';
+    $password = $_POST['password'] ?? '';
+
+    if (!preg_match('/^[a-z0-9_.]{3,20}$/iD', $username) || strlen($password) < 8 || strlen($password) > 72) {
+        http_response_code(422);
+        exit("Invalid username or password");
+    }
+
+    try {
+        $stmt = db()->prepare('INSERT INTO users (username, password_hash) VALUES (?, ?)');
+        $stmt->execute([$username, password_hash($password, PASSWORD_DEFAULT)]);
+    } catch(PDOException $e) {
+        if ($e->getCode() != '23000') throw $e;
+        http_response_code(300);
+        exit('That username is taken');
+    }
+
+    log_in((int) db()->lastInsertId());
+    header('Location: /', true, 303);
+});
+
+$router->post('/login', function() {
+    $stmt = db()->prepare('SELECT id, username, password_hash FROM users WHERE username = ?');
+    $stmt->execute([$_POST['username'] ?? '']);
+    $user = $stmt->fetch();
+
+    if (!$user || !password_verify($_POST['password'] ?? '', $user['password_hash'])) {
+        http_response_code(401);
+        exit('Wrong username or password');
+    }
+
+    log_in($user['id']);
+    header('Location: /', true, 303);
+});
+
 $router->post('/posts', function() {
     $content = trim($_POST['content'] ?? '');
+    $user = current_user();
+
+    if (!$user) {
+        http_response_code(401);
+        exit('Not authenticated');
+    }
 
     if ($content === '' || mb_strlen($content) > 280) {
         http_response_code(422);
         exit('Posts must be 1 to 280 characters.');
     }
 
-    $stmt = db()->prepare('INSERT INTO posts (author, content, created_at) VALUES (?, ?, ?)');
-    $stmt->execute(['guest', $content, gmdate('Y-m-d\TH:i:s\Z')]);
+    $stmt = db()->prepare('INSERT INTO posts (user_id, content, created_at) VALUES (?, ?, ?)');
+    $stmt->execute([$user['id'], $content, gmdate('Y-m-d\TH:i:s\Z')]);
     header('Location: /', true, 303);
 });
 
 $router->get("/{username}/profile", function(string $username) {
-    echo htmlspecialchars($username . '\'s profile should go here');
+    $stmt = db()->prepare('SELECT username, nickname, about FROM users WHERE username = ?');
+    $stmt->execute([$username]);
+    $user = $stmt->fetch();
+    error_log('fetching data for ' . $username);
+    error_log($user ?? '...this user doesnt exist');
+    require __DIR__ . "/../src/views/profile.php";
 });
 
 $router->dispatch($_SERVER['REQUEST_METHOD'], $_SERVER['REQUEST_URI']);

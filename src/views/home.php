@@ -13,14 +13,31 @@
         </nav>
 
         <main class="feed">
+            <?php if (!empty($user)): ?>
             <form class="compose" method="post" action="/posts">
                 <label for="content">new post</label>
                 <textarea id="content" name="content" maxlength="280" placeholder="what's in your mind?" required></textarea>
                 <button>Post</button>
             </form>
+            <?php else: ?>
+            <div class="guest-card">
+                <h2 class="guest-card-title">wanna join the fun?</h2>
+                <div class="guest-card-body">
+                    <p>create an account right neow!!</p>
+                    <div class="guest-card-actions">
+                        <a class="button" href="/auth/login">login</a>
+                        <a class="button button-inverted" href="/auth/signup">sign up</a>
+                    </div>
+                </div>
+            </div>
+            <?php endif ?>
 
             <?php if (empty($posts)): ?>
-                <p>No one has said anything yet! Why not be the first?</p>
+                <p>No one has said anything yet! Why not be the first?
+                <?php if (empty($user)): ?>
+                <br>...but first signup, silly!
+                <?php endif ?>
+                </p>
             <?php else: ?>
                 <?php foreach ($posts as $post): ?>
                     <article class="post">

@@ -17,6 +17,54 @@ a {
     text-decoration: none;
 }
 
+.guest-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 25px;
+    border: 1px solid #1f1f1f;
+    margin-bottom: 10px;
+    padding: 16px;
+}
+
+.guest-card-title {
+    margin: 0;
+}
+
+.guest-card-body {
+    text-align: center;
+}
+
+.guest-card-body p {
+    margin: 0 0 12px;
+}
+
+.guest-card-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.button {
+    padding: 8px 12px;
+    border: 1px solid #1f1f1f;
+}
+
+.button:hover {
+    background: #2f2f2f;
+}
+
+.button-inverted {
+    border-color: #1f1f1f;
+    background: #fff;
+    color: #0d0d0d;
+}
+
+.button-inverted:hover {
+    background: #ccc;
+}
+
 .auth-form {
     display: flex;
     flex-direction: column;

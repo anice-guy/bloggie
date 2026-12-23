@@ -15,11 +15,15 @@ $router->get('/home', function() {
     require __DIR__ . "/../src/views/home.php";
 });
 
-$router->get('/signup', function() {
+$router->get('/auth/signup', function() {
     require __DIR__ . "/../src/views/signup.php";
 });
 
-$router->post('/signup', function() {
+$router->get('/auth/login', function() {
+    require __DIR__ . "/../src/views/login.php";
+});
+
+$router->post('/auth/signup', function() {
     $username = $_POST['username'] ?? '';
     $password = $_POST['password'] ?? '';
 
@@ -41,7 +45,7 @@ $router->post('/signup', function() {
     header('Location: /', true, 303);
 });
 
-$router->post('/login', function() {
+$router->post('/auth/login', function() {
     $stmt = db()->prepare('SELECT id, username, password_hash FROM users WHERE username = ?');
     $stmt->execute([$_POST['username'] ?? '']);
     $user = $stmt->fetch();
@@ -55,13 +59,19 @@ $router->post('/login', function() {
     header('Location: /', true, 303);
 });
 
+$router->post('/auth/logout', function() {
+    $_SESSION = [];
+    session_destroy();
+    header('Location: /', true, 303);
+});
+
 $router->post('/posts', function() {
     $content = trim($_POST['content'] ?? '');
     $user = current_user();
 
     if (!$user) {
-        http_response_code(401);
-        exit('Not authenticated');
+        // unauthenticated!
+        header('Location: /auth/login', true, 303);
     }
 
     if ($content === '' || mb_strlen($content) > 280) {

@@ -73,6 +73,7 @@ $router->post('/posts', function() {
     if (!$user) {
         // unauthenticated!
         header('Location: /auth/login', true, 303);
+        exit("Not authenticated");
     }
 
     if ($content === '' || mb_strlen($content) > 280) {

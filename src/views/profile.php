@@ -1,5 +1,5 @@
 <?php
-$title = "profile";
+$title = "@" . $profile['username'];
 require __DIR__ . "/../../src/partials/header.php";
 ?>
 

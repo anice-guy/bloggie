@@ -28,10 +28,27 @@ $router->get('/auth/login', function() {
 });
 
 $router->get("/profile/{username}", function(string $username) {
-    $stmt = db()->prepare('SELECT username, nickname, about FROM users WHERE username = ?');
+    $user = current_user();
+
+    $stmt = db()->prepare('SELECT id, username, nickname, about FROM users WHERE username = ?');
     $stmt->execute([$username]);
-    $user = $stmt->fetch();
+    $profile = $stmt->fetch();
     $stmt = null; //just in case idk
+
+    if (!$profile) {
+        http_response_code(404);
+        exit("User not found");
+    }
+
+    $stmt = db()->prepare('SELECT posts.*, users.username AS author,
+        COALESCE(users.nickname, users.username) AS display_name
+        FROM posts JOIN users ON users.id = posts.user_id
+        WHERE posts.user_id = ?
+        ORDER BY posts.id DESC'
+    );
+    $stmt->execute([$profile['id']]);
+    $posts = $stmt->fetchAll();
+
     require __DIR__ . "/../src/views/profile.php";
 });
 

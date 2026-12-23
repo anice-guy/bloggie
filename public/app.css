@@ -20,6 +20,16 @@ a {
     text-decoration: none;
 }
 
+.profile {
+    display: flex;
+    flex-direction: column;
+    gap: 0px;
+    margin-inline: auto;
+    padding: 20px;
+    max-width: 800px;
+    border: 1px solid #1f1f1f;
+}
+
 .guest-card {
     display: flex;
     flex-wrap: wrap;

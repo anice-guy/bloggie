@@ -1,18 +1,36 @@
-<!DOCTYPE html>
-<html lang="en">
-    <head>
-    	<meta charset="UTF-8">
-    	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-    	<link rel="stylesheet" href="/app.css">
-    	<title>profile - bloggie</title>
-    </head>
+<?php
+$title = "profile";
+require __DIR__ . "/../../src/partials/header.php";
+?>
 
-    <body>
-        <nav>
-            <a href="/home"><h1>bloggie</h1></a>
-        </nav>
+<main>
+    <div class="profile">
+        <?php if (!$profile['nickname']): ?>
+            <h1 class="profile-nick"><?= htmlspecialchars($profile['nickname'])?></h1>
+            <p class="profile-user">@<?= htmlspecialchars($profile['username'])?></p>
+        <?php else: ?>
+            <h1 class="profile-nick">@<?= htmlspecialchars($profile['username'])?></h1>
+        <?php endif ?>
 
-        <p><?php echo htmlspecialchars(json_encode($user ?? [])); ?></p>
+        <?php if ($profile['about']): ?>
+            <p class="profile-about"><?= htmlspecialchars($profile['about'])?></p>
+        <?php else: ?>
+            <p class="profile-about-missing">this user doesnt have a bio yet...</p>
+        <?php endif ?>
+    </div>
 
-    </body>
-</html>
+    <div class="feed">
+    <h2>Posts</h2>
+        <?php
+        if (empty($posts)) {
+            echo "<p>this user doesnt have any posts yet..</p>";
+        } else {
+            foreach ($posts as $post) {
+                require __DIR__ . "/../../src/partials/post.php";
+            }
+        }
+        ?>
+    </div>
+</main>
+
+<?php require __DIR__ . "/../../src/partials/footer.php"; ?>

@@ -89,7 +89,7 @@ $router->post('/posts', function() {
 $router->get("/profile/{username}", function(string $username) {
     $stmt = db()->prepare('SELECT username, nickname, about FROM users WHERE username = ?');
     $stmt->execute([$username]);
-    $user = $stmt->fetchAll();
+    $user = $stmt->fetch();
     $stmt = null; //just in case idk
     require __DIR__ . "/../src/views/profile.php";
 });

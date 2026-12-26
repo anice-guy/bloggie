@@ -4,7 +4,7 @@ require __DIR__ . "/../../src/partials/header.php";
 ?>
 
 <main>
-    <form class="auth-form" method="post" action="/auth/login">
+    <form class="stacked-form" method="post" action="/auth/login">
         <h2>welcome back</h2>
         <?= csrf_field(); ?>
         <label for="username">username</label>

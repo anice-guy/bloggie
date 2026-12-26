@@ -4,7 +4,7 @@ require __DIR__ . "/../../src/partials/header.php";
 ?>
 
 <main>
-    <form class="auth-form" method="post" action="/auth/signup">
+    <form class="stacked-form" method="post" action="/auth/signup">
         <h2>create an account</h2>
         <?= csrf_field(); ?>
         <label for="username">username</label>

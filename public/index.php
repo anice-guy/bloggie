@@ -54,13 +54,7 @@ $router->get("/profile/{username}", function(string $username) {
 
 // settings
 $router->get('/settings/profile', function() {
-    $user = current_user();
-
-    if (!$user) {
-        // unauthenticated!
-        header('Location: /auth/login', true, 303);
-        exit("Not authenticated");
-    }
+    $user = require_login();
 
     require __DIR__ . "/../src/views/settings/editProfile.php";
 });
@@ -69,14 +63,8 @@ $router->get('/settings/profile', function() {
 // posts
 
 $router->post('/posts', function() {
-    $content = trim($_POST['content'] ?? '');
-    $user = current_user();
-
-    if (!$user) {
-        // unauthenticated!
-        header('Location: /auth/login', true, 303);
-        exit("Not authenticated");
-    }
+    $content = trim(str_replace("\r\n", "\n", $_POST['content'] ?? ''));
+    $user = require_login();
 
     if ($content === '' || mb_strlen($content) > 280) {
         http_response_code(422);
@@ -138,19 +126,19 @@ $router->post('/auth/logout', function() {
 
 // settings
 $router->post('/settings/profile', function() {
-    $nick = $_POST['nickname'] ?? null;
-    $about = $_POST['about'] ?? null;
-    $user = current_user();
+    $nick = trim($_POST['nickname'] ?? '');
+    $about = trim(str_replace("\r\n", "\n", $_POST['about-me'] ?? ''));
+    $user = require_login();
 
-    if (!strlen($nick) > 30 || !strlen($about) > 150) {
+    if (mb_strlen($nick) > 30 || mb_strlen($about) > 150) {
         http_response_code(422);
         exit("Nickname or bio too long");
     }
 
     $stmt = db()->prepare('UPDATE users SET nickname = ?, about = ? WHERE id = ?');
-    $stmt->execute([$nick, $about, $user["id"]]);
+    $stmt->execute([$nick === '' ? null : $nick, $about === '' ? null : $about, $user["id"]]);
 
-    header('Location: /profile/' . $user['username'], true, 303);
+    header('Location: /profile/' . rawurlencode($user['username']), true, 303);
     exit();
 });
 

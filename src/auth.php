@@ -38,3 +38,14 @@ function log_in(int $userId): void {
     unset($_SESSION["csrf_token"]);
     $_SESSION['user_id'] = $userId;
 }
+
+function require_login(): array {
+    $user = current_user();
+    if (!$user) {
+        // unauthenticated!
+        header('Location: /auth/login', true, 303);
+        exit("Not authenticated");
+    }
+
+    return $user;
+}

@@ -7,7 +7,7 @@ require __DIR__ . "/../../src/partials/header.php";
     <div class="profile">
         <?php if ($profile['nickname']): ?>
             <h1 class="profile-nick"><?= htmlspecialchars($profile['nickname'])?></h1>
-            <p class="profile-user">@<?= htmlspecialchars($profile['username'])?></p>
+            <p class="profile-user profile-user-tiny">@<?= htmlspecialchars($profile['username'])?></p>
         <?php else: ?>
             <h1 class="profile-nick">@<?= htmlspecialchars($profile['username'])?></h1>
         <?php endif ?>
@@ -18,7 +18,7 @@ require __DIR__ . "/../../src/partials/header.php";
             <p class="profile-about-missing">this user doesnt have a bio yet...</p>
         <?php endif ?>
 
-        <?php if ($profile['id'] === current_user()['id']): ?>
+        <?php if ($user && $user["id"] === $profile["id"]): ?>
             <a href="/settings/profile" class="button">edit profile</a>
         <?php endif ?>
     </div>

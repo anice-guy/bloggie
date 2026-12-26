@@ -155,6 +155,8 @@ a {
 }
 
 .post {
+    display: flex;
+    flex-direction: column;
     border: 1px solid #1f1f1f;
     padding: 16px;
     overflow-wrap: anywhere;
@@ -187,6 +189,21 @@ a {
 .post-content {
     margin: 8px 0 0;
     white-space: pre-wrap;
+}
+
+.post-delete {
+    align-self: flex-end;
+    margin-top: 8px;
+}
+
+.post-delete .button {
+    padding: 4px 10px;
+    color: #888;
+    font-size: 0.875rem;
+}
+
+.post-delete .button:hover {
+    color: #ff6b6b;
 }
 
 .compose {

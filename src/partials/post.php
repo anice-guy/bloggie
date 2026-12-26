@@ -5,4 +5,10 @@
         <time datetime="<?= $post["created_at"] ?>"><?= $post["created_at"] ?></time>
     </header>
     <p class="post-content"><?= htmlspecialchars($post["content"]); ?></p>
+    <?php if($user && $post["user_id"] === $user["id"]): ?>
+        <form class="post-delete" method="post" action="/posts/<?php echo rawurldecode($post["id"]) ?>/delete">
+            <?= csrf_field(); ?>
+            <button class="button">delete post</button>
+        </form>
+    <?php endif ?>
 </article>

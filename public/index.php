@@ -77,6 +77,20 @@ $router->post('/posts', function() {
     exit();
 });
 
+$router->post('/posts/{id}/delete', function(string $id) {
+    $user = require_login();
+
+    $stmt = db()->prepare('DELETE FROM posts WHERE id = ? AND user_id = ?');
+    $stmt->execute([$id, $user["id"]]);
+
+    if ($stmt->rowCount() === 0) {
+        http_response_code(404);
+        exit('Not found');
+    }
+
+    header('Location: /', true, 303);
+});
+
 // authentication
 
 $router->post('/auth/signup', function() {

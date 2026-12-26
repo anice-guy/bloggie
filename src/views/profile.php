@@ -12,7 +12,7 @@ require __DIR__ . "/../../src/partials/header.php";
             <h1 class="profile-nick">@<?= htmlspecialchars($profile['username'])?></h1>
         <?php endif ?>
 
-        <?php if ($profile['about']): ?>
+        <?php if (($profile['about'] ?? '') !== ''): ?>
             <p class="profile-about"><?= htmlspecialchars($profile['about'])?></p>
         <?php else: ?>
             <p class="profile-about-missing">this user doesnt have a bio yet...</p>

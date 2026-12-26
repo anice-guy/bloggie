@@ -3,6 +3,6 @@ $title = "edit profile";
 require __DIR__ . "/../../partials/header.php";
 ?>
 
-cock
+profile edit here
 
 <?php require __DIR__ . "/../../partials/footer.php"; ?>

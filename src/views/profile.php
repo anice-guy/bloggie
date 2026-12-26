@@ -17,6 +17,10 @@ require __DIR__ . "/../../src/partials/header.php";
         <?php else: ?>
             <p class="profile-about-missing">this user doesnt have a bio yet...</p>
         <?php endif ?>
+
+        <?php if ($profile['id'] === current_user()['id']): ?>
+            <a href="/settings/profile" class="button">edit profile</a>
+        <?php endif ?>
     </div>
 
     <h2>Posts</h2>

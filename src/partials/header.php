@@ -11,9 +11,13 @@
         <nav>
             <a href="/home"><h1>bloggie</h1></a>
             <?php if (!empty($user)): ?>
-                <form method="post" action="/auth/logout">
-                    <?= csrf_field(); ?>
-                    <button class="button">logout</button>
-                </form>
+                <div class="nav-end">
+                    <a class="button" href="/profile/<?php echo $user["username"] ?>">profile</a>
+
+                    <form method="post" action="/auth/logout">
+                        <?= csrf_field(); ?>
+                        <button class="button">logout</button>
+                    </form>
+                </div>
             <?php endif ?>
         </nav>

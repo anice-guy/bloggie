@@ -52,6 +52,19 @@ $router->get("/profile/{username}", function(string $username) {
     require __DIR__ . "/../src/views/profile.php";
 });
 
+// settings
+$router->get('/settings/profile', function() {
+    $user = current_user();
+
+    if (!$user) {
+        // unauthenticated!
+        header('Location: /auth/login', true, 303);
+        exit("Not authenticated");
+    }
+
+    require __DIR__ . "/../src/views/settings/editProfile.php";
+});
+
 // api stuff
 // posts
 

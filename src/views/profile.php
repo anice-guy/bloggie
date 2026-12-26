@@ -5,7 +5,7 @@ require __DIR__ . "/../../src/partials/header.php";
 
 <main class="feed">
     <div class="profile">
-        <?php if (!$profile['nickname']): ?>
+        <?php if ($profile['nickname']): ?>
             <h1 class="profile-nick"><?= htmlspecialchars($profile['nickname'])?></h1>
             <p class="profile-user">@<?= htmlspecialchars($profile['username'])?></p>
         <?php else: ?>

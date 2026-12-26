@@ -9,7 +9,7 @@ require __DIR__ . "/../../partials/header.php";
         <?= csrf_field(); ?>
         <label for="nickname">nickname</label>
         <input type="text" name="nickname" id="nickname" maxlength="30" spellcheck="false" placeholder="Nickname" value="<?php echo htmlspecialchars($user["nickname"] ?? ''); ?>">
-        <label for="about-me">About Me</label>
+        <label for="about-me">about me</label>
         <textarea type="text" name="about-me" id="about-me" maxlength="150" placeholder="About Me"><?php echo htmlspecialchars($user["about"] ?? ''); ?></textarea>
         <button>save</button>
     </form>

@@ -3,6 +3,16 @@ $title = "edit profile";
 require __DIR__ . "/../../partials/header.php";
 ?>
 
-profile edit here
+<main class="feed">
+    <form method="post" action="/settings/profile">
+        <h2>customize your profile</h2>
+        <?= csrf_field(); ?>
+        <label for="nickname">nickname</label>
+        <input type="text" name="nickname" id="nickname" maxlength="30" spellcheck="false" placeholder="Nickname" value="<?php echo $user["nickname"] ?? ''; ?>">
+        <label for="about-me">About Me</label>
+        <textarea type="text" name="about" id="about" maxlength="150" placeholder="About Me"><?php echo $user["about"] ?? ''; ?></textarea>
+        <button>save</button>
+    </form>
+</main>
 
 <?php require __DIR__ . "/../../partials/footer.php"; ?>

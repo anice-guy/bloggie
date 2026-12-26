@@ -136,6 +136,24 @@ $router->post('/auth/logout', function() {
     exit();
 });
 
+// settings
+$router->post('/settings/profile', function() {
+    $nick = $_POST['nickname'] ?? null;
+    $about = $_POST['about'] ?? null;
+    $user = current_user();
+
+    if (!strlen($nick) > 30 || !strlen($about) > 150) {
+        http_response_code(422);
+        exit("Nickname or bio too long");
+    }
+
+    $stmt = db()->prepare('UPDATE users SET nickname = ?, about = ? WHERE id = ?');
+    $stmt->execute([$nick, $about, $user["id"]]);
+
+    header('Location: /profile/' . $user['username'], true, 303);
+    exit();
+});
+
 if (!in_array($_SERVER["REQUEST_METHOD"], ["GET", "HEAD"])) {
     check_csrf();
 }

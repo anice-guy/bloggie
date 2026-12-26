@@ -123,4 +123,8 @@ $router->post('/auth/logout', function() {
     exit();
 });
 
+if (!in_array($_SERVER["REQUEST_METHOD"], ["GET", "HEAD"])) {
+    check_csrf();
+}
+
 $router->dispatch($_SERVER['REQUEST_METHOD'], $_SERVER['REQUEST_URI']);

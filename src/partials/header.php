@@ -12,6 +12,7 @@
             <a href="/home"><h1>bloggie</h1></a>
             <?php if (!empty($user)): ?>
                 <form method="post" action="/auth/logout">
+                    <?= csrf_field(); ?>
                     <button class="button">logout</button>
                 </form>
             <?php endif ?>

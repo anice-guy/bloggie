@@ -6,6 +6,7 @@ require __DIR__ . "/../../src/partials/header.php";
 <main class="feed">
     <?php if (!empty($user)): ?>
     <form class="compose" method="post" action="/posts">
+        <?= csrf_field(); ?>
         <label for="content">new post</label>
         <textarea id="content" name="content" maxlength="280" placeholder="what's in your mind?" required></textarea>
         <button>Post</button>
@@ -23,6 +24,7 @@ require __DIR__ . "/../../src/partials/header.php";
     </div>
     <?php endif ?>
 
+    <h2>Feed</h2>
     <?php
     if (empty($posts)) {
         echo "<p>No one has said anything yet! Why not be the first?";
